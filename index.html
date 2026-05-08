@@ -1,0 +1,844 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Technology: India & World</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0a0a1a; color: #e0e8ff; }
+
+  /* NAV */
+  nav { background: #0d0d2b; border-bottom: 1px solid #1e2a6e; position: sticky; top: 0; z-index: 100; padding: 0 20px; }
+  nav ul { display: flex; gap: 4px; list-style: none; flex-wrap: wrap; }
+  nav ul li a { display: block; padding: 14px 16px; color: #8899cc; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; border-bottom: 3px solid transparent; transition: all 0.2s; }
+  nav ul li a:hover, nav ul li a.active { color: #60a5fa; border-bottom-color: #60a5fa; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #0d0d2b 0%, #0f1e4a 50%, #0a1a35 100%); padding: 60px 20px; text-align: center; border-bottom: 1px solid #1e2a6e; }
+  .hero h1 { font-size: clamp(24px, 5vw, 48px); background: linear-gradient(90deg, #60a5fa, #a78bfa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; }
+  .hero p { color: #8899cc; font-size: 15px; max-width: 700px; margin: 0 auto 24px; line-height: 1.6; }
+  .hero-stats { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat .num { font-size: 28px; font-weight: 700; color: #60a5fa; }
+  .stat .label { font-size: 11px; color: #6677aa; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* SECTIONS */
+  section { padding: 50px 20px; max-width: 1200px; margin: 0 auto; }
+  .section-title { font-size: 22px; font-weight: 700; color: #a0b4ff; margin-bottom: 6px; padding-left: 12px; border-left: 3px solid #4f7ce8; }
+  .section-sub { color: #6677aa; font-size: 13px; margin-bottom: 28px; padding-left: 15px; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+  /* CARDS */
+  .card { background: #0e1535; border: 1px solid #1e2a5e; border-radius: 10px; padding: 20px; transition: border-color 0.2s, transform 0.2s; }
+  .card:hover { border-color: #4060c0; transform: translateY(-2px); }
+  .card-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .card-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .card-icon.blue { background: #1a2a5e; }
+  .card-icon.purple { background: #2a1a5e; }
+  .card-icon.green { background: #0a3a25; }
+  .card-icon.orange { background: #3a1a0a; }
+  .card-title { font-size: 15px; font-weight: 700; color: #c0d0ff; }
+  .card-meta { font-size: 11px; color: #5566aa; margin-top: 2px; }
+  .card-body { font-size: 13px; color: #8899bb; line-height: 1.6; }
+  .tag { display: inline-block; background: #172040; color: #6080cc; font-size: 10px; padding: 2px 8px; border-radius: 20px; margin: 2px; border: 1px solid #253060; }
+
+  /* EXPANDABLE PROJECT CARDS */
+  .project-card { background: #0e1535; border: 1px solid #1e2a5e; border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+  .project-header { padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
+  .project-header:hover { background: #131c45; }
+  .project-header-left { display: flex; align-items: center; gap: 12px; }
+  .project-badge { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .proj-title { font-size: 14px; font-weight: 700; color: #c0d0ff; }
+  .proj-org { font-size: 11px; color: #5566aa; margin-top: 2px; }
+  .proj-status { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+  .status-active { background: #0a2e1a; color: #4ade80; border: 1px solid #1a4e2a; }
+  .status-new { background: #1a1040; color: #a78bfa; border: 1px solid #2a1860; }
+  .status-planned { background: #2a1a0a; color: #fb923c; border: 1px solid #4a2a0a; }
+  .chevron { color: #4060a0; font-size: 14px; transition: transform 0.3s; }
+  .chevron.open { transform: rotate(180deg); }
+  .project-body { display: none; padding: 0 20px 20px; border-top: 1px solid #1a2050; }
+  .project-body.open { display: block; }
+  .project-body p { font-size: 13px; color: #8899bb; line-height: 1.6; margin: 12px 0 8px; }
+  .detail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
+  .detail-item { background: #0a1228; border: 1px solid #1a2848; border-radius: 6px; padding: 10px 12px; }
+  .detail-label { font-size: 10px; color: #4455aa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+  .detail-value { font-size: 13px; color: #a0b8ff; font-weight: 600; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #4f7ce8, #7c3aed, #4f7ce8); }
+  .tl-item { position: relative; margin-bottom: 28px; }
+  .tl-dot { position: absolute; left: -26px; top: 4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #4f7ce8; background: #0a0a1a; }
+  .tl-dot.purple { border-color: #7c3aed; }
+  .tl-dot.green { border-color: #10b981; }
+  .tl-dot.orange { border-color: #f59e0b; }
+  .tl-year { font-size: 11px; font-weight: 700; color: #4060a0; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+  .tl-title { font-size: 14px; font-weight: 700; color: #c0d0ff; margin-bottom: 4px; }
+  .tl-desc { font-size: 12px; color: #6677aa; line-height: 1.5; }
+
+  /* TABLE */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare-table th { background: #0d1535; color: #6080cc; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 14px; text-align: left; border-bottom: 1px solid #1e2a5e; }
+  .compare-table td { padding: 10px 14px; border-bottom: 1px solid #111a3a; color: #8899bb; vertical-align: top; }
+  .compare-table tr:hover td { background: #0e1535; }
+  .compare-table .highlight { color: #60a5fa; font-weight: 600; }
+
+  /* SOURCES */
+  .sources { background: #080e20; border: 1px solid #1a2248; border-radius: 8px; padding: 20px; margin-top: 40px; }
+  .sources h3 { font-size: 13px; color: #4060a0; margin-bottom: 12px; }
+  .sources ol { padding-left: 18px; }
+  .sources li { font-size: 11px; color: #4455aa; margin-bottom: 6px; line-height: 1.5; }
+  .sources a { color: #3a5aaa; word-break: break-all; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 4px; margin-bottom: 24px; flex-wrap: wrap; }
+  .tab-btn { padding: 8px 16px; background: #0e1535; border: 1px solid #1e2a5e; border-radius: 6px; color: #6677aa; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .tab-btn.active { background: #1a2a6e; border-color: #4f7ce8; color: #a0c0ff; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* MISC */
+  .progress-bar-wrap { background: #0d1228; border-radius: 4px; height: 6px; margin-top: 6px; }
+  .progress-bar { height: 6px; border-radius: 4px; background: linear-gradient(90deg, #3b82f6, #8b5cf6); }
+  .flag { font-size: 20px; }
+  hr.divider { border: none; border-top: 1px solid #1a2248; margin: 40px 0; }
+  .note { background: #0a1628; border-left: 3px solid #3b82f6; padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 12px; color: #6680aa; margin: 16px 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#overview" onclick="scrollTo('overview')">Overview</a></li>
+    <li><a href="#india-hubs" onclick="scrollTo('india-hubs')">India Hubs</a></li>
+    <li><a href="#india-projects" onclick="scrollTo('india-projects')">India Projects</a></li>
+    <li><a href="#world-hubs" onclick="scrollTo('world-hubs')">World Hubs</a></li>
+    <li><a href="#world-projects" onclick="scrollTo('world-projects')">World Projects</a></li>
+    <li><a href="#timeline" onclick="scrollTo('timeline')">Timeline</a></li>
+    <li><a href="#compare" onclick="scrollTo('compare')">Comparison</a></li>
+    <li><a href="#sources" onclick="scrollTo('sources')">Sources</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <h1>⚛ Quantum Technology: India & World</h1>
+  <p>A comprehensive look at testbeds, research hubs, ongoing projects, and the global quantum race — from India's National Quantum Mission to international breakthroughs.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">₹6,003 Cr</div><div class="label">India NQM Budget</div></div>
+    <div class="stat"><div class="num">4</div><div class="label">India T-Hubs</div></div>
+    <div class="stat"><div class="num">384</div><div class="label">NQM Proposals Received</div></div>
+    <div class="stat"><div class="num">25 Qubits</div><div class="label">India's QpiAI-Indus</div></div>
+    <div class="stat"><div class="num">105 Qubits</div><div class="label">Google Willow</div></div>
+    <div class="stat"><div class="num">2030</div><div class="label">India's Target Year</div></div>
+  </div>
+</div>
+
+<!-- ===== INDIA HUBS ===== -->
+<section id="india-hubs">
+  <div class="section-title">🇮🇳 India — Quantum Testbeds & Hubs</div>
+  <div class="section-sub">4 Thematic Hubs (T-Hubs) under the National Quantum Mission, operational since 2024–25, with 152 researchers from 43 institutions across 17 States.</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('t-hubs', 'india-tabs', this)">T-Hubs</button>
+    <button class="tab-btn" onclick="switchTab('inst', 'india-tabs', this)">Institutions</button>
+    <button class="tab-btn" onclick="switchTab('startups', 'india-tabs', this)">Startups</button>
+    <button class="tab-btn" onclick="switchTab('regional', 'india-tabs', this)">State Hubs</button>
+  </div>
+
+  <div id="india-tabs">
+    <div id="t-hubs" class="tab-content active">
+      <div class="grid-2">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon blue">💻</div>
+            <div>
+              <div class="card-title">Quantum Computing Hub</div>
+              <div class="card-meta">IISc Bengaluru • ₹653.13 Cr sanctioned</div>
+            </div>
+          </div>
+          <div class="card-body">
+            Led by the Foundation for QC Innovation. Tasked with developing indigenous quantum processors — 20–50 qubits in 3 years, 50–100 qubits in 5 years, and up to 1,000 qubits by year 8. Partners include IIT Guwahati, IIT Delhi, IIT Bombay, and TIFR Mumbai.
+            <br><br>
+            <span class="tag">Superconducting Qubits</span> <span class="tag">Quantum Algorithms</span> <span class="tag">Error Correction</span>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:30%"></div></div>
+            <div style="font-size:11px; color:#4455aa; margin-top:4px">Phase 1: 20–50 qubit target (by 2027)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon purple">📡</div>
+            <div>
+              <div class="card-title">Quantum Communication Hub</div>
+              <div class="card-meta">IIT Madras • ₹614.31 Cr sanctioned</div>
+            </div>
+          </div>
+          <div class="card-body">
+            Focuses on quantum key distribution (QKD), satellite-based secure communication, and quantum networks. Partners include IIT Tirupati, IIT Patna, IIT Delhi, CDAC Bangalore, IISc Bangalore, Raman Research Institute, and IIT Hyderabad.
+            <br><br>
+            <span class="tag">QKD</span> <span class="tag">Satellite QKD</span> <span class="tag">Fiber Networks</span> <span class="tag">C-DOT</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon green">🔬</div>
+            <div>
+              <div class="card-title">Quantum Sensing & Metrology Hub</div>
+              <div class="card-meta">IIT Bombay • ₹589.40 Cr sanctioned</div>
+            </div>
+          </div>
+          <div class="card-body">
+            Develops atomic clocks, gravimeters, magnetometers, and quantum LiDAR. IISER Pune's I-Hub QTF is building cold-atom interferometry gravimeters for underground resource mapping and GPS-denied navigation. DRDO and ISRO are key stakeholders.
+            <br><br>
+            <span class="tag">Atomic Clocks</span> <span class="tag">Gravimeters</span> <span class="tag">Quantum LiDAR</span> <span class="tag">Magnetometers</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon orange">⚗️</div>
+            <div>
+              <div class="card-title">Quantum Materials & Devices Hub</div>
+              <div class="card-meta">IIT Delhi • ₹312.79 Cr sanctioned</div>
+            </div>
+          </div>
+          <div class="card-body">
+            Works on fabricating quantum hardware — superconductors, photonic devices, and chip-scale QKD systems. Research covers novel topological materials and cryogenic systems needed for building scalable quantum computers indigenously.
+            <br><br>
+            <span class="tag">Topological Materials</span> <span class="tag">Photonics</span> <span class="tag">Superconductors</span> <span class="tag">Cryogenics</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="inst" class="tab-content">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header"><div class="card-icon blue">🏛️</div><div><div class="card-title">IISc Bengaluru</div><div class="card-meta">Computing T-Hub Lead • Karnataka</div></div></div>
+          <div class="card-body">Host of the Quantum Computing T-Hub. Runs the Quantum Computing Applications Lab in collaboration with AWS (MeitY). Home to the Bengaluru Quantum Internet Node (launched July 2025) — India's first quantum internet milestone using free-space QKD over 1 km.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon purple">🔭</div><div><div class="card-title">TIFR Mumbai</div><div class="card-meta">Superconducting Qubits • Maharashtra</div></div></div>
+          <div class="card-body">Hosts a leading quantum computing lab focused on superconducting qubit devices. Collaborated with DRDO's DYSL-QT and TCS to build and test India's indigenous 6-qubit quantum processor (August 2024) with a novel ring-resonator architecture.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon green">🔬</div><div><div class="card-title">Raman Research Institute</div><div class="card-meta">Quantum Optics • Bengaluru</div></div></div>
+          <div class="card-body">Contributes to quantum communication under the NQM Communication Hub. Co-developed the Bengaluru Quantum Internet Node alongside IISc and C-DOT. Focuses on quantum optics, photon entanglement, and free-space QKD systems.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon blue">🧪</div><div><div class="card-title">IISER Pune (I-Hub QTF)</div><div class="card-meta">Quantum Sensing • Maharashtra</div></div></div>
+          <div class="card-body">Operates the Innovation Hub for Quantum Technology Foundations (I-Hub QTF). Building cold-atom interferometry gravimeters for underground mapping and inertial navigation. Also involved in quantum random number generation research.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon orange">🛰️</div><div><div class="card-title">DRDO — DYSL-QT</div><div class="card-meta">Defence Quantum Lab • Pune</div></div></div>
+          <div class="card-body">DRDO's Young Scientists Laboratory for Quantum Technologies in Pune. Conducted free-space QKD trial with IIT Delhi (June 2025) over 1 km using entangled photons. Inaugurated a Quantum Technology Research Centre in Delhi (May 2025).</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon purple">🚀</div><div><div class="card-title">ISRO</div><div class="card-meta">Space QKD • Ahmedabad</div></div></div>
+          <div class="card-body">Developing quantum key distribution satellites under the National Quantum Mission for intercity and intercontinental secure communication. Previously demonstrated free-space quantum communication over 300 m, encrypting a live video call. Satellite-based QKD is the next milestone.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="startups" class="tab-content">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header"><div class="card-icon blue">🚀</div><div><div class="card-title">QpiAI</div><div class="card-meta">Bengaluru, est. 2019 • $32M Series A</div></div></div>
+          <div class="card-body">Launched <strong style="color:#a0c0ff">QpiAI-Indus</strong> — India's first full-stack 25-qubit superconducting quantum computer — on World Quantum Day, April 14, 2025. Selected under NQM. Valued at $162M. Roadmap targets 64 → 128 → 1,000 qubits. Applications in healthcare, finance, and materials science.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon purple">🔐</div><div><div class="card-title">QNu Labs</div><div class="card-meta">Bengaluru, est. 2016 • $11.9M raised</div></div></div>
+          <div class="card-body">India's pioneer in quantum cryptography and QKD. Products include <strong style="color:#a0c0ff">Tropos</strong> (fiber QKD system) deployed for strategic agencies. Expanding to satellite QKD chips for drone and space communications. Built chip-scale QKD systems for telecom integration.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon green">🔵</div><div><div class="card-title">BosonQ Psi</div><div class="card-meta">Bengaluru • Quantum Simulation</div></div></div>
+          <div class="card-body">Quantum-inspired simulation software for aerospace, automotive, and engineering industries. Focuses on physics-based digital twins using quantum computing. Part of India's growing deep-tech startup wave funded under the NQM ecosystem.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon orange">💎</div><div><div class="card-title">Quan2D Technologies</div><div class="card-meta">Bengaluru • Hardware</div></div></div>
+          <div class="card-body">Builds single-photon detectors for QKD systems — a key hardware bottleneck in quantum communication. Addresses India's dependence on foreign components for quantum photonic devices.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon blue">💠</div><div><div class="card-title">Pristine Diamonds</div><div class="card-meta">India • Quantum Sensors</div></div></div>
+          <div class="card-body">Develops diamond-based quantum sensors using nitrogen-vacancy (NV) centers. Applications in biomedical imaging, materials testing, and defence sensing. Part of the Bengaluru quantum hardware ecosystem.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon purple">🧠</div><div><div class="card-title">Qkrishi</div><div class="card-meta">India • Quantum Software</div></div></div>
+          <div class="card-body">Quantum software and algorithm development company focused on finance and supply chain optimization. Working on quantum machine learning models deployable on near-term quantum hardware, positioned to be part of India's quantum software services sector.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="regional" class="tab-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-icon blue">🏙️</div><div><div class="card-title">Bengaluru Quantum City</div><div class="card-meta">Karnataka • ₹1,000 Cr state mission</div></div></div>
+          <div class="card-body">Karnataka holds 20% of India's quantum computing market (2025). Plans include India's first Quantum City at Hesaraghatta, with a Quantum Hardware Park, cryogenic testing facilities, quantum cloud infrastructure, and a deep-tech startup zone. Phase 2 of the Quantum Research Park at IISc (₹48 Cr) supports 55 R&D projects and 13 startups.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon green">🏗️</div><div><div class="card-title">Quantum Valley — Amaravati</div><div class="card-meta">Andhra Pradesh • IBM + TCS + Govt AP</div></div></div>
+          <div class="card-body">In May 2025, IBM, TCS, and the Government of Andhra Pradesh formed a partnership to develop India's largest quantum computer at the Quantum Valley Tech Park in Amaravati. The park aims to attract global investment and quantum talent to the state capital.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon purple">🌐</div><div><div class="card-title">Hyderabad Quantum Hub</div><div class="card-meta">Telangana • QuantumBasel Partnership</div></div></div>
+          <div class="card-body">In January 2025, the Telangana government signed a Letter of Intent with QuantumBasel (Switzerland) to establish India's first Quantum Hub in Hyderabad, targeting applications in finance, life sciences, and logistics.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon orange">🔬</div><div><div class="card-title">DRDO Quantum Research Centre</div><div class="card-meta">Delhi • May 2025</div></div></div>
+          <div class="card-body">Inaugurated in May 2025, this centre is equipped with advanced experimental setups for QKD, atomic clocks, magnetometers, and secure photonic systems. Also demonstrated QKD over 100 km of optical fibre — a major defence milestone.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" style="max-width:1200px; margin: 0 auto 0;">
+
+<!-- ===== INDIA PROJECTS ===== -->
+<section id="india-projects">
+  <div class="section-title">🇮🇳 India — Ongoing & New Projects</div>
+  <div class="section-sub">Click any project to expand full details, research scope, institutions, and status.</div>
+
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)">
+      <div class="project-header-left">
+        <div class="project-badge" style="background:#1a2a5e">💻</div>
+        <div><div class="proj-title">QpiAI-Indus — 25-Qubit Quantum Computer</div><div class="proj-org">QpiAI • Bengaluru • Launched April 14, 2025</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="proj-status status-active">● Active</span><span class="chevron">▼</span></div>
+    </div>
+    <div class="project-body">
+      <p>India's first full-stack 25-qubit superconducting quantum computer, launched on World Quantum Day 2025 by Bengaluru startup QpiAI. It is the first full-stack system combining advanced quantum hardware, scalable control electronics, and optimized software for hybrid quantum-classical computing. Selected under India's National Quantum Mission.</p>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">Qubits</div><div class="detail-value">25 (superconducting)</div></div>
+        <div class="detail-item"><div class="detail-label">Funding</div><div class="detail-value">$32M Series A (NQM + Avataar)</div></div>
+        <div class="detail-item"><div class="detail-label">Valuation</div><div class="detail-value">$162 Million</div></div>
+        <div class="detail-item"><div class="detail-label">Roadmap</div><div class="detail-value">64 → 128 → 1,000 qubits</div></div>
+        <div class="detail-item"><div class="detail-label">Applications</div><div class="detail-value">Healthcare, Finance, Research</div></div>
+        <div class="detail-item"><div class="detail-label">Type</div><div class="detail-value">Full-stack (HW + SW)</div></div>
+      </div>
+      <p style="margin-top:10px"><span class="tag">Superconducting</span> <span class="tag">NQM Selected</span> <span class="tag">AI-Quantum</span> <span class="tag">Hybrid HPC</span></p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)">
+      <div class="project-header-left">
+        <div class="project-badge" style="background:#1a0a3e">🛡️</div>
+        <div><div class="proj-title">Free-Space QKD — DRDO & IIT Delhi</div><div class="proj-org">DYSL-QT + IIT Delhi DIA-CoE • June 16, 2025</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="proj-status status-active">● Active</span><span class="chevron">▼</span></div>
+    </div>
+    <div class="project-body">
+      <p>On June 16, 2025, DRDO's Young Scientists Laboratory and IIT Delhi's Defence Innovation and Acceleration Centre achieved India's first free-space quantum key distribution over 1 km using entangled photons — entirely rooftop-to-rooftop, without cables. All hardware was indigenously developed. This is a working prototype for future military and national secure communication networks.</p>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">Distance</div><div class="detail-value">1 km free-space</div></div>
+        <div class="detail-item"><div class="detail-label">Key Rate</div><div class="detail-value">>230 bits/second</div></div>
+        <div class="detail-item"><div class="detail-label">QBER</div><div class="detail-value">&lt;7% (viable)</div></div>
+        <div class="detail-item"><div class="detail-label">Method</div><div class="detail-value">Entangled Photons</div></div>
+        <div class="detail-item"><div class="detail-label">Hardware</div><div class="detail-value">100% Indigenous</div></div>
+        <div class="detail-item"><div class="detail-label">Nexts Step</div><div class="detail-value">ISRO satellite QKD</div></div>
+      </div>
+      <p style="margin-top:10px"><span class="tag">QKD</span> <span class="tag">Defence</span> <span class="tag">Free-Space</span> <span class="tag">Entangled Photons</span></p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)">
+      <div class="project-header-left">
+        <div class="project-badge" style="background:#0a2a1a">🌐</div>
+        <div><div class="proj-title">Bengaluru Quantum Internet Node</div><div class="proj-org">IISc + RRI + C-DOT • July 25, 2025</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="proj-status status-active">● Active</span><span class="chevron">▼</span></div>
+    </div>
+    <div class="project-body">
+      <p>India's first step toward a quantum internet, launched at IISc Bengaluru on July 25, 2025. Uses quantum key distribution to achieve secure data transfer over a 1 km free-space link. Developed jointly by IISc, the Raman Research Institute (RRI), and the Centre for Development of Telematics (C-DOT) under the National Quantum Mission.</p>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">Location</div><div class="detail-value">IISc, Bengaluru</div></div>
+        <div class="detail-item"><div class="detail-label">Technology</div><div class="detail-value">Free-space QKD (1 km)</div></div>
+        <div class="detail-item"><div class="detail-label">Partners</div><div class="detail-value">IISc, RRI, C-DOT</div></div>
+        <div class="detail-item"><div class="detail-label">Funding</div><div class="detail-value">NQM + DRDO</div></div>
+        <div class="detail-item"><div class="detail-label">Next Target</div><div class="detail-value">Multi-node cities by 2030</div></div>
+        <div class="detail-item"><div class="detail-label">ISRO Goal</div><div class="detail-value">Satellite QKD integration</div></div>
+      </div>
+      <p style="margin-top:10px"><span class="tag">Quantum Internet</span> <span class="tag">QKD</span> <span class="tag">NQM</span> <span class="tag">C-DOT</span></p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)">
+      <div class="project-header-left">
+        <div class="project-badge" style="background:#1a1a00">⚛️</div>
+        <div><div class="proj-title">6-Qubit Processor — DRDO-TIFR-TCS</div><div class="proj-org">DYSL-QT + TIFR + TCS • August 2024</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="proj-status status-active">● Operational</span><span class="chevron">▼</span></div>
+    </div>
+    <div class="project-body">
+      <p>India's first indigenously built quantum processor, completed end-to-end testing in August 2024. The 6-qubit superconducting device uses a novel ring-resonator architecture developed at TIFR Mumbai. Control and measurement systems were built by DRDO's DYSL-QT at Pune, and TCS handled software integration. Accessible via cloud interface.</p>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">Qubits</div><div class="detail-value">6 (superconducting)</div></div>
+        <div class="detail-item"><div class="detail-label">Architecture</div><div class="detail-value">Ring-resonator</div></div>
+        <div class="detail-item"><div class="detail-label">Control</div><div class="detail-value">Off-shelf + custom FPGA</div></div>
+        <div class="detail-item"><div class="detail-label">Access</div><div class="detail-value">Cloud interface</div></div>
+        <div class="detail-item"><div class="detail-label">Significance</div><div class="detail-value">India's first home-grown QPU</div></div>
+        <div class="detail-item"><div class="detail-label">Partners</div><div class="detail-value">DRDO, TIFR, TCS</div></div>
+      </div>
+      <p style="margin-top:10px"><span class="tag">Superconducting</span> <span class="tag">Indigenous Hardware</span> <span class="tag">Defence</span></p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)">
+      <div class="project-header-left">
+        <div class="project-badge" style="background:#1a0020">🛰️</div>
+        <div><div class="proj-title">ISRO Satellite QKD Program</div><div class="proj-org">ISRO • Ongoing — Next: Satellite Demo</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="proj-status status-planned">◆ In Development</span><span class="chevron">▼</span></div>
+    </div>
+    <div class="project-body">
+      <p>ISRO is developing satellite-based quantum key distribution as part of the NQM to enable secure communication across thousands of kilometres. Previously demonstrated free-space QKD over 300 m and encrypted a live video conference. The satellite QKD program is modelled on China's Micius satellite and will enable a national quantum communication backbone.</p>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">Previous Demo</div><div class="detail-value">300 m free-space QKD</div></div>
+        <div class="detail-item"><div class="detail-label">Target</div><div class="detail-value">Satellite-based QKD</div></div>
+        <div class="detail-item"><div class="detail-label">Application</div><div class="detail-value">National secure comm. grid</div></div>
+        <div class="detail-item"><div class="detail-label">Partners</div><div class="detail-value">NQM, DRDO, C-DOT</div></div>
+        <div class="detail-item"><div class="detail-label">Model</div><div class="detail-value">China's Micius (2016)</div></div>
+        <div class="detail-item"><div class="detail-label">Timeline</div><div class="detail-value">2030 multi-city network</div></div>
+      </div>
+      <p style="margin-top:10px"><span class="tag">Satellite QKD</span> <span class="tag">ISRO</span> <span class="tag">National Security</span></p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)">
+      <div class="project-header-left">
+        <div class="project-badge" style="background:#001a2a">🏗️</div>
+        <div><div class="proj-title">Quantum Valley Tech Park — Amaravati</div><div class="proj-org">IBM + TCS + Govt. of Andhra Pradesh • May 2025</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="proj-status status-new">★ New</span><span class="chevron">▼</span></div>
+    </div>
+    <div class="project-body">
+      <p>In May 2025, IBM, TCS, and the Andhra Pradesh government formed a tripartite partnership to establish the Quantum Valley Tech Park in Amaravati. The park aims to develop India's largest quantum computer, combining IBM's global quantum hardware expertise with TCS's software engineering and the state's infrastructure commitment.</p>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">Location</div><div class="detail-value">Amaravati, Andhra Pradesh</div></div>
+        <div class="detail-item"><div class="detail-label">Partners</div><div class="detail-value">IBM, TCS, Govt. AP</div></div>
+        <div class="detail-item"><div class="detail-label">Announced</div><div class="detail-value">May 2025</div></div>
+        <div class="detail-item"><div class="detail-label">Goal</div><div class="detail-value">India's largest QC</div></div>
+      </div>
+      <p style="margin-top:10px"><span class="tag">IBM</span> <span class="tag">TCS</span> <span class="tag">Andhra Pradesh</span> <span class="tag">Public-Private</span></p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)">
+      <div class="project-header-left">
+        <div class="project-badge" style="background:#001a10">🧲</div>
+        <div><div class="proj-title">Quantum Sensing — Cold Atom Gravimeter</div><div class="proj-org">IISER Pune I-Hub QTF • Ongoing</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="proj-status status-active">● Active</span><span class="chevron">▼</span></div>
+    </div>
+    <div class="project-body">
+      <p>IISER Pune's I-Hub for Quantum Technology Foundations is developing a gravimeter based on cold atom interferometry — a device that measures minute changes in Earth's gravitational field. Applications include underground mineral/oil mapping, submarine detection, and GPS-denied inertial navigation for military and space missions.</p>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">Technology</div><div class="detail-value">Cold Atom Interferometry</div></div>
+        <div class="detail-item"><div class="detail-label">Application</div><div class="detail-value">Underground resource mapping</div></div>
+        <div class="detail-item"><div class="detail-label">Defense Use</div><div class="detail-value">GPS-denied navigation</div></div>
+        <div class="detail-item"><div class="detail-label">Hub</div><div class="detail-value">Sensing & Metrology T-Hub</div></div>
+      </div>
+      <p style="margin-top:10px"><span class="tag">Quantum Sensing</span> <span class="tag">Cold Atoms</span> <span class="tag">IISER Pune</span> <span class="tag">Gravimetry</span></p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)">
+      <div class="project-header-left">
+        <div class="project-badge" style="background:#200a00">🔐</div>
+        <div><div class="proj-title">QNu Labs — Tropos QKD Network</div><div class="proj-org">QNu Labs Bengaluru • Commercial Deployment</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="proj-status status-active">● Active</span><span class="chevron">▼</span></div>
+    </div>
+    <div class="project-body">
+      <p>QNu Labs has commercially deployed its Tropos fiber-based QKD system for strategic government agencies, making it one of the few quantum companies in India with actual commercial deployments. C-DOT's continuous-variable DPR QKD platform can multiplex quantum signals with classical traffic on the same fiber. DRDO's fiber QKD trial demonstrated secure key distribution over 100 km of standard optical fiber.</p>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">Product</div><div class="detail-value">Tropos Fiber QKD</div></div>
+        <div class="detail-item"><div class="detail-label">Fibre Range</div><div class="detail-value">50–100 km demonstrated</div></div>
+        <div class="detail-item"><div class="detail-label">Clients</div><div class="detail-value">Strategic agencies</div></div>
+        <div class="detail-item"><div class="detail-label">Innovation</div><div class="detail-value">QKD + classical on same fibre</div></div>
+        <div class="detail-item"><div class="detail-label">Funding</div><div class="detail-value">$11.9M raised</div></div>
+        <div class="detail-item"><div class="detail-label">Next</div><div class="detail-value">Satellite & drone QKD chips</div></div>
+      </div>
+      <p style="margin-top:10px"><span class="tag">Commercial QKD</span> <span class="tag">Fibre Network</span> <span class="tag">C-DOT</span> <span class="tag">Cryptography</span></p>
+    </div>
+  </div>
+
+</section>
+
+<hr class="divider" style="max-width:1200px; margin: 0 auto 0;">
+
+<!-- ===== WORLD HUBS ===== -->
+<section id="world-hubs">
+  <div class="section-title">🌍 World — Major Quantum Hubs & Testbeds</div>
+  <div class="section-sub">Leading nations and organizations driving the global quantum race. Click a country tab to explore.</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('w-usa', 'world-tabs', this)">🇺🇸 USA</button>
+    <button class="tab-btn" onclick="switchTab('w-china', 'world-tabs', this)">🇨🇳 China</button>
+    <button class="tab-btn" onclick="switchTab('w-europe', 'world-tabs', this)">🇪🇺 Europe</button>
+    <button class="tab-btn" onclick="switchTab('w-asia', 'world-tabs', this)">🌏 Asia</button>
+    <button class="tab-btn" onclick="switchTab('w-aus', 'world-tabs', this)">🇦🇺 Others</button>
+  </div>
+
+  <div id="world-tabs">
+    <div id="w-usa" class="tab-content active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-icon blue">🔵</div><div><div class="card-title">IBM Quantum — Yorktown Heights, NY</div><div class="card-meta">USA • $1.8B NQI reauthorized (2025–29)</div></div></div>
+          <div class="card-body">IBM maintains 20–30 cloud-accessible quantum systems via the IBM Quantum Network. Unveiled fault-tolerant roadmap targeting IBM Quantum Starling (2029) — 200 logical qubits running ~100 million error-corrected operations. Future system Blue Jay targets 1,000+ logical qubits. Uses qLDPC error-correcting codes cutting overhead by ~90%. New IBM Quantum Data Center planned in New York.<br><br><span class="tag">Superconducting</span> <span class="tag">Cloud Access</span> <span class="tag">Fault-Tolerant 2029</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon green">🟢</div><div><div class="card-title">Google Quantum AI — Santa Barbara, CA</div><div class="card-meta">USA • Willow 105-qubit chip (2024)</div></div></div>
+          <div class="card-body">Google's 105-qubit Willow chip demonstrated exponential error reduction and ran a benchmark in ~5 minutes that would take classical supercomputers 10²⁵ years. In October 2025, Google announced "verifiable quantum advantage." Aims for a useful, error-corrected quantum computer by 2029. Partnered with NVIDIA (CUDA-Q) for large-scale physical simulations and with the UK's NQCC for cloud access.<br><br><span class="tag">Willow Chip</span> <span class="tag">Quantum Supremacy</span> <span class="tag">AI Integration</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon purple">🟣</div><div><div class="card-title">Microsoft Azure Quantum — Redmond, WA</div><div class="card-meta">USA • Majorana 1 chip (Feb 2025)</div></div></div>
+          <div class="card-body">Released Majorana 1 in February 2025 — a topological qubit chip using novel topoconductor materials to host Majorana quasiparticles, which are inherently more stable. This architecture aims to scale to millions of qubits, potentially leapfrogging superconducting approaches. Offers quantum development via Q# language and the Quantum Development Kit (QDK).<br><br><span class="tag">Topological Qubits</span> <span class="tag">Majorana 1</span> <span class="tag">Millions of Qubits Target</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon orange">🟠</div><div><div class="card-title">DOE Quantum Centers (5 Labs)</div><div class="card-meta">USA • $625M dedicated funding</div></div></div>
+          <div class="card-body">The US Department of Energy operates five quantum research centers focused on near-term quantum computing, error correction, and quantum science. Institutions include MIT, UC Berkeley, Caltech, Argonne, and Oak Ridge. National labs partner with IBM, Google, and startups on algorithms and hardware. NQI authorized $1.8B additional funding for 2025–29.<br><br><span class="tag">DOE National Labs</span> <span class="tag">Algorithms</span> <span class="tag">Error Correction</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon blue">💠</div><div><div class="card-title">AWS — Ocelot Chip & Amazon Braket</div><div class="card-meta">Caltech Center for Quantum Computing • Feb 2025</div></div></div>
+          <div class="card-body">In February 2025, AWS unveiled Ocelot — its first proprietary quantum chip developed at Caltech. Uses cat qubits to suppress environmental noise with 14 physical qubits. Amazon Braket provides cloud access to quantum systems from IonQ, Rigetti, D-Wave, and AWS's own chips.<br><br><span class="tag">Cat Qubits</span> <span class="tag">Cloud QC</span> <span class="tag">Braket Platform</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon green">🔬</div><div><div class="card-title">IonQ — College Park & Seattle</div><div class="card-meta">USA • $360M raised March 2025</div></div></div>
+          <div class="card-body">Pioneers quantum networking via photonic interconnects. Acquired Oxford Ionics (~$1.075B, June 2025) for ion-trap-on-a-chip technology, targeting 2M+ physical qubits by 2030. Uses trapped-ion architecture and CliNR error correction. Data centers in College Park (MD), Seattle, and Basel (IonQ/QuantumBasel).<br><br><span class="tag">Trapped-Ion</span> <span class="tag">Quantum Networking</span> <span class="tag">Oxford Ionics Acquisition</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="w-china" class="tab-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-icon red" style="background:#2a0a0a">🇨🇳</div><div><div class="card-title">Zuchongzhi-2 — USTC, Hefei</div><div class="card-meta">China • 66-qubit superconducting chip</div></div></div>
+          <div class="card-body">Led by Prof. Pan Jianwei at the University of Science & Technology of China. The 66-qubit Zuchongzhi-2 chip demonstrated quantum advantage in 2021 for random circuit sampling. China is the undisputed global leader in quantum communication and maintains a 4,600 km quantum satellite-fiber backbone network — the world's largest.<br><br><span class="tag">Zuchongzhi-2</span> <span class="tag">Quantum Supremacy</span> <span class="tag">USTC</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon red" style="background:#2a0a0a">🛰️</div><div><div class="card-title">Micius Satellite & Quantum Backbone</div><div class="card-meta">China • $15B+ government investment</div></div></div>
+          <div class="card-body">China launched the Micius quantum satellite in 2016 and has achieved intercontinental QKD and quantum teleportation experiments. The national quantum backbone spans 4,600 km connecting Beijing, Shanghai, and other cities. China's government quantum funding is cited at $15B+, with quantum computing as a central national technology strategy.<br><br><span class="tag">Micius Satellite</span> <span class="tag">4,600 km QKD Backbone</span> <span class="tag">Teleportation</span></div>
+        </div>
+      </div>
+      <div class="note">China leads India by 5–10 years in quantum communication. India's ISRO satellite QKD program is modelled on the Micius mission.</div>
+    </div>
+
+    <div id="w-europe" class="tab-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-icon blue">🇳🇱</div><div><div class="card-title">QuantWare / QuTech — Delft, Netherlands</div><div class="card-meta">Netherlands • €615M Quantum Delta NL</div></div></div>
+          <div class="card-body">The Netherlands' Quantum Delta NL program (€615M) covers quantum computing, communication, and sensing. Delft is home to QuTech (TU Delft + TNO) — a global leader in quantum networking. QuantWare, also in Delft, is building Kilofab — the world's largest quantum chip wafer fab, targeting 20x production capacity increase in 2026.<br><br><span class="tag">QuTech</span> <span class="tag">Quantum Networking</span> <span class="tag">Kilofab Chip Factory</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon green">🇩🇪</div><div><div class="card-title">Germany — Quantum HPC Hubs</div><div class="card-meta">Germany • National Quantum Strategy</div></div></div>
+          <div class="card-body">Germany's national quantum strategy integrates quantum computing with HPC centers (Jülich Supercomputing Centre, Munich). IBM installed a 127-qubit quantum system at Jülich. Companies like IQM (Finland-Germany) and Quantum Machines are active. Germany is one of the countries building quantum-HPC fusion centers for 2026 onward.<br><br><span class="tag">IBM at Jülich</span> <span class="tag">Quantum-HPC</span> <span class="tag">IQM</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon purple">🇫🇷</div><div><div class="card-title">France — Pasqal & Alice & Bob</div><div class="card-meta">France • €1.8B France 2030 Quantum</div></div></div>
+          <div class="card-body">France's national quantum plan allocates €1.8B. Startups include Pasqal (neutral atom quantum computers, partnered with Tech Mahindra for India collaboration), Alice & Bob (cat qubit error correction architecture), and Quandela (photonic quantum computing). France's approach emphasizes quantum software and European strategic autonomy.<br><br><span class="tag">Neutral Atoms</span> <span class="tag">Photonics</span> <span class="tag">Cat Qubits</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon orange">🇬🇧</div><div><div class="card-title">UK NQCC — National Quantum Computing Centre</div><div class="card-meta">UK • Harwell, Oxfordshire</div></div></div>
+          <div class="card-body">The UK's National Quantum Computing Centre at Harwell partners with global leaders including Google (Willow cloud access for UK researchers). Oxford Ionics (ion-trap-on-chip) was acquired by IonQ for ~$1.075B in 2025, validating UK quantum IP. The UK quantum strategy targets a full-stack quantum computer by the 2030s.<br><br><span class="tag">NQCC</span> <span class="tag">Google Willow Access</span> <span class="tag">Oxford Ionics</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon blue">🇪🇸</div><div><div class="card-title">Spain — Multiverse Computing</div><div class="card-meta">Spain • €808M strategy 2025–2030</div></div></div>
+          <div class="card-body">Spain announced an €808M quantum strategy for 2025–2030. Multiverse Computing, headquartered in Spain, is one of Europe's most active quantum software companies, raising over $340M. Focus on finance, logistics, and materials applications. QuantumBasel in Switzerland (partnered with Telangana for India hub) also active in the European ecosystem.<br><br><span class="tag">Quantum Software</span> <span class="tag">Finance QC</span> <span class="tag">Multiverse</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="w-asia" class="tab-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-icon blue">🇯🇵</div><div><div class="card-title">Japan — RIKEN & Fujitsu</div><div class="card-meta">Japan • ¥1.05 trillion R&D budget 2025</div></div></div>
+          <div class="card-body">Japan designated 2025 as the "first year of quantum industrialization." RIKEN operates a 256-qubit superconducting system built with Fujitsu. Industrial partnerships with NEC and Hitachi target practical quantum advantage by 2028–30. Emphasis on quantum-classical hybrid approaches for materials science and drug discovery.<br><br><span class="tag">RIKEN SuperQC</span> <span class="tag">Fujitsu Partnership</span> <span class="tag">Materials Science</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon green">🇦🇺</div><div><div class="card-title">Australia — Quantum Labs & QuTech</div><div class="card-meta">Australia • $150M national strategy</div></div></div>
+          <div class="card-body">Australia's Quantum Strategy invests in silicon-based quantum computing at UNSW Sydney and photonic approaches at Macquarie. Startups like SiQure (silicon qubits) and PsiQuantum (fault-tolerant photonics) are gaining traction. Focus on integration with existing semiconductor infrastructure for scalable manufacturing.<br><br><span class="tag">Silicon Qubits</span> <span class="tag">Photonics</span> <span class="tag">Manufacturing Focus</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="w-aus" class="tab-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-icon blue">🇨🇦</div><div><div class="card-title">Canada — D-Wave & Quantum Labs</div><div class="card-meta">Canada • $500M+ investment</div></div></div>
+          <div class="card-body">D-Wave Systems (BC) is the world's largest quantum annealing company with 5,000+ qubit systems commercialized. Canadian universities (UWaterloo, UBC, McGill) conduct fundamental quantum research. Significant partnerships with US and EU labs on algorithms and error correction.<br><br><span class="tag">Quantum Annealing</span> <span class="tag">D-Wave</span> <span class="tag">Optimization</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-icon purple">🇧🇷</div><div><div class="card-title">Brazil — LNCC & Emerging Hub</div><div class="card-meta">Brazil • Growing ecosystem</div></div></div>
+          <div class="card-body">The National Laboratory of Scientific Computing (LNCC) is Brazil's quantum research center. Partnerships with IBM and Google provide access to cloud-based quantum systems. Brazil is developing quantum algorithms for financial modeling and optimization in Latin America's largest emerging quantum market.<br><br><span class="tag">LNCC</span> <span class="tag">IBM Cloud Access</span> <span class="tag">Finance Algorithms</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" style="max-width:1200px; margin: 0 auto 0;">
+
+<!-- ===== WORLD PROJECTS ===== -->
+<section id="world-projects">
+  <div class="section-title">🌍 World — Major Quantum Projects & Initiatives</div>
+  <div class="section-sub">Recent breakthroughs and ongoing global quantum computing initiatives (2024–2026)</div>
+
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)">
+      <div class="project-header-left">
+        <div class="project-badge" style="background:#1a2a5e">✨</div>
+        <div><div class="proj-title">Google Willow — Quantum Supremacy (October 2025)</div><div class="proj-org">Google Quantum AI • Santa Barbara</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="proj-status status-active">● Operational</span><span class="chevron">▼</span></div>
+    </div>
+    <div class="project-body">
+      <p>Google announced "verifiable quantum advantage" with Willow — a 105-qubit chip demonstrating exponential error reduction. Willow solved a benchmark problem in 5 minutes that would take classical supercomputers 10²⁵ years. This marks a major milestone toward practical, error-corrected quantum computing.</p>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">Qubits</div><div class="detail-value">105 (superconducting)</div></div>
+        <div class="detail-item"><div class="detail-label">Error Reduction</div><div class="detail-value">Exponential scaling</div></div>
+        <div class="detail-item"><div class="detail-label">Benchmark Time</div><div class="detail-value">5 minutes vs 10²⁵ years</div></div>
+        <div class="detail-item"><div class="detail-label">Cloud Access</div><div class="detail-value">Google Quantum AI platform</div></div>
+      </div>
+      <p style="margin-top:10px"><span class="tag">Willow</span> <span class="tag">Quantum Supremacy</span> <span class="tag">Error Correction</span></p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)">
+      <div class="project-header-left">
+        <div class="project-badge" style="background:#1a0a3e">💠</div>
+        <div><div class="proj-title">Microsoft Majorana 1 — Topological Qubits (February 2025)</div><div class="proj-org">Microsoft Azure Quantum • Redmond</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="proj-status status-new">★ New</span><span class="chevron">▼</span></div>
+    </div>
+    <div class="project-body">
+      <p>Microsoft released Majorana 1 — a revolutionary topological qubit architecture using Majorana quasiparticles in novel topoconductor materials. This approach aims to achieve inherently stable qubits with significantly fewer physical qubits per logical qubit, potentially enabling scaling to millions of qubits.</p>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">Type</div><div class="detail-value">Topological Qubits</div></div>
+        <div class="detail-item"><div class="detail-label">Material</div><div class="detail-value">Topoconductor</div></div>
+        <div class="detail-item"><div class="detail-label">Scaling Target</div><div class="detail-value">Millions of qubits</div></div>
+        <div class="detail-item"><div class="detail-label">Language</div><div class="detail-value">Q# QDK</div></div>
+      </div>
+      <p style="margin-top:10px"><span class="tag">Topological</span> <span class="tag">Majorana</span> <span class="tag">Scalable</span></p>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header" onclick="toggleProject(this)">
+      <div class="project-header-left">
+        <div class="project-badge" style="background:#0a2a1a">🛰️</div>
+        <div><div class="proj-title">IonQ Oxford Ionics Acquisition ($1.075B, June 2025)</div><div class="proj-org">IonQ • Global quantum networking</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="proj-status status-active">● Active</span><span class="chevron">▼</span></div>
+    </div>
+    <div class="project-body">
+      <p>IonQ acquired Oxford Ionics in June 2025 for ~$1.075B, gaining ion-trap-on-chip technology. This enables scaling toward 2M+ physical qubits by 2030. IonQ operates quantum data centers in College Park (MD), Seattle, and Basel (Switzerland) with photonic interconnects for quantum networking.</p>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">Acquisition Price</div><div class="detail-value">$1.075 Billion</div></div>
+        <div class="detail-item"><div class="detail-label">Technology</div><div class="detail-value">Ion-trap-on-chip</div></div>
+        <div class="detail-item"><div class="detail-label">2030 Target</div><div class="detail-value">2M+ physical qubits</div></div>
+        <div class="detail-item"><div class="detail-label">Data Centers</div><div class="detail-value">MD, Seattle, Basel</div></div>
+      </div>
+      <p style="margin-top:10px"><span class="tag">Trapped-Ion</span> <span class="tag">Quantum Networking</span> <span class="tag">M&A</span></p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" style="max-width:1200px; margin: 0 auto 0;">
+
+<!-- ===== TIMELINE ===== -->
+<section id="timeline">
+  <div class="section-title">📅 Global Quantum Milestones — 2021–2026</div>
+  <div class="section-sub">Key breakthroughs and milestones defining the quantum race.</div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2021</div>
+      <div class="tl-title">China's Zuchongzhi-2 & Quantum Supremacy</div>
+      <div class="tl-desc">China announces 66-qubit quantum advantage for random circuit sampling, establishing quantum leadership in Asia.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot purple"></div>
+      <div class="tl-year">2023</div>
+      <div class="tl-title">India's National Quantum Mission (NQM) Launched</div>
+      <div class="tl-desc">India announces ₹6,003 Cr NQM with 4 Thematic Hubs and targets for indigenous quantum computing, communication, and sensing by 2030.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot green"></div>
+      <div class="tl-year">2024</div>
+      <div class="tl-title">TIFR-DRDO 6-Qubit Processor & Google Willow Preview</div>
+      <div class="tl-desc">India operationalizes first indigenous 6-qubit quantum processor. Google demonstrates Willow 105-qubit breakthrough with exponential error reduction.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot orange"></div>
+      <div class="tl-year">2025</div>
+      <div class="tl-title">Global Quantum Race Accelerates</div>
+      <div class="tl-desc">QpiAI-Indus (25 qubits) launches. DRDO-IIT Delhi achieve 1 km free-space QKD. Microsoft Majorana 1 announced. AWS Ocelot unveiled. IonQ acquires Oxford Ionics for $1.075B.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Oct 2025</div>
+      <div class="tl-title">Google Announces "Verifiable Quantum Advantage"</div>
+      <div class="tl-desc">Willow chip runs benchmark in 5 minutes — task would take classical supercomputers 10²⁵ years. Historic moment for practical quantum computing.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot purple"></div>
+      <div class="tl-year">2026+</div>
+      <div class="tl-title">Next Frontier: Error Correction & Quantum Networks</div>
+      <div class="tl-desc">Focus shifts to logical qubits, quantum internet networks, and real-world applications in finance, drug discovery, and defence. IBM Quantum Starling (200 logical qubits) expected by 2029.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" style="max-width:1200px; margin: 0 auto 0;">
+
+<!-- ===== COMPARISON TABLE ===== -->
+<section id="compare">
+  <div class="section-title">⚖️ India vs. Global Quantum Leadership</div>
+  <div class="section-sub">How India's quantum initiatives stack up against global leaders (2026 snapshot)</div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>India</th>
+        <th>USA</th>
+        <th>China</th>
+        <th>Europe</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Quantum Computing (Qubits)</strong></td>
+        <td>25–50 qubits (indigenously developed)</td>
+        <td>105+ qubits (Google Willow); 200 logical qubits target (IBM)</td>
+        <td>66-qubit Zuchongzhi-2; hybrid systems 1,000+</td>
+        <td>50–127 qubits (distributed across labs)</td>
+      </tr>
+      <tr>
+        <td><strong>QKD Deployment</strong></td>
+        <td>1 km free-space QKD; fiber QKD 50–100 km (Tropos)</td>
+        <td>Limited commercial; cloud-based (Amazon Braket)</td>
+        <td class="highlight">4,600 km national backbone (Micius + fiber)</td>
+        <td>Emerging; Netherlands leading (QuTech, QuantWare)</td>
+      </tr>
+      <tr>
+        <td><strong>Government Funding</strong></td>
+        <td>₹6,003 Cr (~$720M) NQM</td>
+        <td>$1.8B NQI (2025–29)</td>
+        <td>$15B+ (estimated)</td>
+        <td>€615M–€1.8B (varies by country)</td>
+      </tr>
+      <tr>
+        <td><strong>Quantum Internet Node</strong></td>
+        <td>Bengaluru (July 2025); satellite QKD in development</td>
+        <td>Research phase; strategic focus on error correction</td>
+        <td class="highlight">Operational; intercontinental QKD live</td>
+        <td>Multi-city networks in planning (Belgium, Netherlands)</td>
+      </tr>
+      <tr>
+        <td><strong>Private Sector Maturity</strong></td>
+        <td>6 active startups; QpiAI ($162M valuation)</td>
+        <td>20+ quantum startups; IonQ, Rigetti, D-Wave public</td>
+        <td>Emerging ecosystem; government-led innovation</td>
+        <td>Pasqal, Alice & Bob, QuantWare; 30+ startups</td>
+      </tr>
+      <tr>
+        <td><strong>Roadmap Target (2030)</strong></td>
+        <td>50–100 qubits + national quantum internet backbone</td>
+        <td>Error-corrected quantum advantage; 1,000+ logical qubits</td>
+        <td>Continues satellite network expansion; 10,000+ qubits</td>
+        <td>Full-stack quantum computer; quantum utility</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note"><strong>Key Insight:</strong> India is closing the gap fast. While 5–10 years behind China in quantum communication, India's NQM has accelerated indigenous hardware development and public-private partnerships. The next 3–4 years (2026–2029) will determine whether India establishes a competitive advantage in quantum applications (finance, defence, materials science).</div>
+</section>
+
+<hr class="divider" style="max-width:1200px; margin: 0 auto 0;">
+
+<!-- ===== SOURCES ===== -->
+<section id="sources">
+  <div class="sources">
+    <h3>📚 Key Sources & References</h3>
+    <ol>
+      <li>India's National Quantum Mission (2023) — <a href="https://www.dpiit.gov.in" target="_blank">DPIIT Official Portal</a></li>
+      <li>QpiAI-Indus Launch — <a href="https://www.qpiai.com" target="_blank">QpiAI Official Website</a> (April 2025)</li>
+      <li>DRDO DYSL-QT Free-Space QKD Trial — DRDO Public Relations (June 2025)</li>
+      <li>Google Willow Quantum Chip — <a href="https://blog.google/technology/google-labs/willow-quantum-chip/" target="_blank">Google Blog</a> (October 2025)</li>
+      <li>IonQ Oxford Ionics Acquisition — <a href="https://ionq.com" target="_blank">IonQ Press Release</a> (June 2025)</li>
+      <li>China's Micius Satellite Program — Pan Jianwei et al., Science (2017)</li>
+      <li>EU Quantum Flagship Initiative — <a href="https://quantum-flagship.eu" target="_blank">Quantum Flagship Official</a></li>
+      <li>IBM Quantum Roadmap 2025–2029 — <a href="https://www.ibm.com/quantum" target="_blank">IBM Quantum Official</a></li>
+      <li>Quantum Economy Report 2025 — McKinsey & Company</li>
+      <li>International Quantum Benchmarking Consortium — <a href="https://www.iqebenchmark.org" target="_blank">IQBC Official</a></li>
+    </ol>
+  </div>
+</section>
+
+</body>
+<script>
+  // Toggle project expandable sections
+  function toggleProject(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    body.classList.toggle('open');
+    chevron.classList.toggle('open');
+  }
+
+  // Switch between tabs
+  function switchTab(tabName, containerId, button) {
+    const container = document.getElementById(containerId);
+    const tabs = container.querySelectorAll('.tab-content');
+    const buttons = button.parentElement.querySelectorAll('.tab-btn');
+
+    tabs.forEach(tab => tab.classList.remove('active'));
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    document.getElementById(tabName).classList.add('active');
+    button.classList.add('active');
+  }
+
+  // Smooth scroll navigation
+  function scrollTo(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+      // Update active nav link
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      document.querySelector(`nav a[href="#${sectionId}"]`).classList.add('active');
+    }
+  }
+
+  // Set initial active nav link
+  document.querySelector('nav a').classList.add('active');
+</script>
+</html>
+
+
+
+
